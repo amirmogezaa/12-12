@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>12/12 🌹</title>
+<meta name="claude:search" content="Romantic Arabic love letter page for 12/12. Rose petals fall and gather into a red envelope sealed with red wax. Tapping the seal cracks it, the flap opens, a paper slides out and a handwritten-style letter unfolds with words fading in. Wine red and cream palette.">
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#2b0b16;--bg2:#4a1226;--paper:#f6ecd9;--ink:#3a1020;--gold:#e3b25a;--dim:#d8b4bf;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 20%,var(--bg2),var(--bg) 75%) var(--bg);color:#fff3f5;font-family:Cairo,system-ui,sans-serif;text-align:center;padding:30px 16px 48px;overflow-x:hidden}
+h1{font-family:'Aref Ruqaa',serif;font-size:clamp(30px,9vw,44px);margin:0 0 4px;color:var(--gold)}
+.hint{color:var(--dim);font-size:16px;margin:0;min-height:26px}
+.env{--w:min(80vw,320px);position:relative;width:var(--w);aspect-ratio:3/2;margin:44px auto 0;direction:ltr;perspective:900px}
+.env>*:not(.petal){position:absolute;opacity:0;transition:opacity 1.2s}
+.env.formed>*:not(.petal){opacity:1}
+.back{inset:0;background:#7d0f2b;border-radius:6px;box-shadow:0 18px 40px rgba(0,0,0,.45)}
+.paper{left:5%;right:5%;top:6%;height:88%;border-radius:3px;z-index:2;background:repeating-linear-gradient(#f6ecd9 0 14px,#e8d9bd 14px 15px);transition:opacity 1.2s,transform 1.4s cubic-bezier(.2,.8,.2,1) 1s}
+.env.open .paper{transform:translateY(-72%)}
+.front{inset:0;z-index:3;border-radius:6px;background:linear-gradient(160deg,#c8153a,#9d0f2e);clip-path:polygon(0 0,50% 54%,100% 0,100% 100%,0 100%)}
+.flap{left:0;right:0;top:0;height:54%;z-index:4;background:linear-gradient(#d41c44,#b01236);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:opacity 1.2s,transform .9s ease,filter .9s}
+.env.open .flap{transform:rotateX(180deg);filter:brightness(.78)}
+.seal{left:50%;top:54%;width:22%;aspect-ratio:1;transform:translate(-50%,-50%);z-index:5;border:0;background:none;padding:0;cursor:pointer;border-radius:50%}
+.seal:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+.half{position:absolute;inset:0;border-radius:50%;display:grid;place-items:center;color:#f9c6cf;font-size:calc(var(--w)*.09);background:radial-gradient(circle at 35% 30%,#e8404a,#a3121f 60%,#78091a);transition:transform .7s ease,opacity .7s}
+.h1{clip-path:inset(0 50% 0 0)}.h2{clip-path:inset(0 0 0 50%)}
+.env.open .h1{transform:translate(-45%,70%) rotate(-28deg);opacity:0}
+.env.open .h2{transform:translate(45%,70%) rotate(28deg);opacity:0}
+.env.formed:not(.open) .seal{animation:pulse 2.2s ease-in-out infinite}
+@keyframes pulse{50%{transform:translate(-50%,-50%) scale(1.09)}}
+.petal{position:absolute;width:7%;aspect-ratio:1.4;border-radius:100% 0 100% 0;z-index:6;pointer-events:none;transition:left 1.8s cubic-bezier(.3,.7,.3,1),top 1.8s cubic-bezier(.3,.7,.3,1),transform 1.8s,opacity .8s}
+.wrap{display:grid;grid-template-rows:0fr;transition:grid-template-rows 1.6s ease}
+.wrap.show{grid-template-rows:1fr}
+.wrap>div{overflow:hidden;min-height:0;padding-top:26px}
+.letter{max-width:34ch;margin:0 auto;background:var(--paper);color:var(--ink);border-radius:6px;padding:26px 24px;font-family:'Aref Ruqaa',serif;font-size:clamp(20px,5.4vw,24px);line-height:2.1;text-align:right}
+.letter h2{font-size:1.15em;margin:0 0 6px}
+.letter p{margin:0 0 12px}
+.w{opacity:0;display:inline-block;white-space:pre}
+.show .w{animation:fade .9s forwards;animation-delay:calc(var(--i) * .1s + 1.3s)}
+@keyframes fade{to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.env.formed:not(.open) .seal{animation:none}.show .w{animation-duration:.01s;animation-delay:0s}.paper,.flap,.half,.wrap{transition-duration:.01s;transition-delay:0s}}
+</style>
+</head>
+<body>
+<main>
+<h1 dir="ltr">12/12 🌹</h1>
+<p class="hint" id="hint"></p>
+<div class="env" id="env">
+  <div class="back"></div>
+  <div class="paper"></div>
+  <div class="front"></div>
+  <div class="flap" id="flap"></div>
+  <button class="seal" id="seal" type="button" aria-label="افتحي الجواب"><span class="half h1">♥</span><span class="half h2">♥</span></button>
+</div>
+<div class="wrap" id="wrap"><div><article class="letter" id="letter"></article></div></div>
+</main>
+<script>
+// ✏️ عدّل هنا: الاسم، التوقيع، ونص الجواب
+const NAME = "حبيبتي";
+const SENDER = "أمير";
+const LETTER = [
+  "النهارده ١٢/١٢، رقمين زي بعض، وأنا وأنتِ كده بالظبط: اتنين، بس قلبنا واحد.",
+  "مش عارف أقولك وجودك فارق معايا قد إيه، بس عارف إن أحلى حاجة حصلتلي إني لقيتك.",
+  "كل سنة وأنتِ جنبي، وكل يوم بحبك أكتر من اللي قبله."
+];
+const SIGN = "بحبك،\n" + SENDER;
+
+const env = document.getElementById('env'), flap = document.getElementById('flap');
+const wrap = document.getElementById('wrap'), letter = document.getElementById('letter');
+const hint = document.getElementById('hint');
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// الجواب: كل كلمة ليها رقم عشان تظهر واحدة واحدة
+let n = 0;
+const words = t => t.split(' ').map(w => '<span class="w" style="--i:' + (n++) + '">' + w + ' </span>').join('');
+letter.innerHTML = '<h2>' + words('إلى ' + NAME + '،') + '</h2>' +
+  LETTER.map(p => '<p>' + words(p) + '</p>').join('') +
+  '<p>' + SIGN.split('\n').map(words).join('<br>') + '</p>';
+
+// الورد بيتجمع على شكل ظرف
+const colors = ['#c8153a', '#e0365b', '#f06a8a', '#f4a6b8', '#a50f30'];
+const rnd = (a, b) => a + Math.random() * (b - a);
+const petals = [];
+if (!still) {
+  for (let i = 0; i < 70; i++) {
+    const p = document.createElement('div');
+    p.className = 'petal';
+    p.style.background = colors[i % colors.length];
+    p.style.left = rnd(-30, 130) + '%';
+    p.style.top = rnd(-160, -40) + '%';
+    p.style.transform = 'rotate(' + rnd(0, 360) + 'deg)';
+    p.style.transitionDelay = rnd(0, .8) + 's';
+    env.appendChild(p);
+    petals.push(p);
+  }
+  requestAnimationFrame(() => requestAnimationFrame(() => petals.forEach(p => {
+    p.style.left = rnd(3, 90) + '%';
+    p.style.top = rnd(3, 85) + '%';
+    p.style.transform = 'rotate(' + rnd(0, 360) + 'deg)';
+  })));
+}
+setTimeout(() => {
+  env.classList.add('formed');
+  petals.forEach(p => { p.style.transitionDelay = '0s'; p.style.opacity = 0; });
+  hint.textContent = 'دوسي على الشمع الأحمر';
+}, still ? 0 : 2400);
+setTimeout(() => petals.forEach(p => p.remove()), 3600);
+
+// كسر الشمع وفتح الظرف
+document.getElementById('seal').addEventListener('click', () => {
+  env.classList.add('open');
+  hint.textContent = '';
+  setTimeout(() => flap.style.zIndex = 1, 450);
+  setTimeout(() => {
+    wrap.classList.add('show');
+    letter.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'center' });
+  }, still ? 0 : 2000);
+}, { once: true });
+</script>
+</body>
+</html>
